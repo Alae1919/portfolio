@@ -1,10 +1,39 @@
 import SlideShow from "@/components/slide-show";
+import ProjectVideo from "@/components/project-video";
 import { TypographyH3, TypographyP } from "@/components/ui/typography";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
 const BASE_PATH = "/assets/projects-screenshots/alae";
+const CHESS = `${BASE_PATH}/rexchess`;
+const RAI = `${BASE_PATH}/recruitai`;
+
+// Real captures: REXCHESS from the production build of its main branch,
+// RecruitAI from the demo recording in its repo (frontend/recrutai/public/assets).
+const CHESS_SHOTS = [
+  "01-accueil-jeu.webp",
+  "02-landing-64-cases.webp",
+  "03-landing-un-coup.webp",
+  "04-landing-recherche.webp",
+  "05-landing-consequence.webp",
+  "06-landing-finale.webp",
+];
+const RAI_SHOTS = [
+  "01-offres.webp",
+  "02-questions.webp",
+  "03-profil-ia.webp",
+  "04-entretien-ia.webp",
+  "05-entretiens-notes.webp",
+  "06-evaluation.webp",
+];
+
+// Internship work: the app isn’t public, so the cover stays an illustration.
+const IllustrationNote = () => (
+  <p className="mt-6 text-center font-mono text-sm text-muted-foreground">
+    Projet réalisé en stage : le visuel de couverture est une illustration, pas une capture de l’application.
+  </p>
+);
 
 const ProjectsLinks = ({ live, repo }: { live?: string; repo?: string }) => (
   <div className="my-4 mb-8 flex flex-wrap items-center gap-3">
@@ -77,38 +106,43 @@ const projects: Project[] = [
   {
     id: "chessmind",
     category: "Software engineering · IA",
-    title: "ChessMind — moteur d'échecs & plateforme 3D",
-    src: `${BASE_PATH}/chessmind.png`,
-    screenshots: ["chessmind.png"],
+    title: "REXCHESS — moteur d’échecs & plateforme 3D",
+    src: `${CHESS}/01-accueil-jeu.webp`,
+    screenshots: CHESS_SHOTS,
     skills: {
       frontend: [T.angular, T.three],
       backend: [T.java, T.spring, T.postgres, T.docker, T.aws, T.github, T.grafana, T.prometheus, T.loki],
     },
+    github: "https://github.com/Alae1919/chess-project",
     live: "https://chessmind.eu/",
     get content() {
       return (
         <div>
           <TypographyP className="text-center font-mono text-xl">
-            Un moteur d'échecs Java enrichi par un évaluateur NNUE, intégré à une plateforme web 3D déployée en production.
+            Un moteur d’échecs Java enrichi par un évaluateur NNUE, intégré à une plateforme web 3D déployée en production.
           </TypographyP>
-          <ProjectsLinks live={this.live} />
+          <ProjectsLinks live={this.live} repo={this.github} />
+          <SlideShow images={CHESS_SHOTS.slice(0, 2).map((f) => `${CHESS}/${f}`)} />
           <TypographyH3 className="my-4 mt-8">Moteur de jeu & recherche</TypographyH3>
           <p className="mb-3 font-mono">
-            Développement d'un moteur Java basé sur les bitboards et une recherche alpha-bêta. Optimisations intégrées : Principal Variation Search, Iterative Deepening, Zobrist Hashing, Late Move Reductions, Null-Move Pruning et Quiescence Search.
+            Développement d’un moteur Java basé sur les bitboards et une recherche alpha-bêta. Optimisations intégrées : Principal Variation Search, Iterative Deepening, Zobrist Hashing, Late Move Reductions, Null-Move Pruning et Quiescence Search.
           </p>
           <p className="mb-3 font-mono">
-            Entraînement d'un évaluateur NNUE avec PyTorch sur environ 19 millions de positions Lichess annotées par Stockfish, puis intégration au moteur Java. Les tests comparatifs internes ont mesuré un gain de +145 Elo par rapport à l'évaluation classique du moteur ; ce résultat n'est pas une cote Elo absolue ni une comparaison externe.
+            Entraînement d’un évaluateur NNUE avec PyTorch sur environ 19 millions de positions Lichess annotées par Stockfish, puis intégration au moteur Java. Les tests comparatifs internes ont mesuré un gain de +145 Elo par rapport à l’évaluation classique du moteur ; ce résultat n’est pas une cote Elo absolue ni une comparaison externe.
           </p>
-          <SlideShow images={[`${BASE_PATH}/chessmind.png`]} />
+          <SlideShow images={CHESS_SHOTS.slice(2).map((f) => `${CHESS}/${f}`)} />
+          <p className="mb-3 text-center font-mono text-sm text-muted-foreground">
+            La page d’accueil raconte la recherche du moteur en cinq actes ; les coups et les branches affichés proviennent d’une trace réelle du moteur.
+          </p>
           <TypographyH3 className="my-4 mt-8">Plateforme full-stack & déploiement</TypographyH3>
           <p className="mb-3 font-mono">
             Interface Angular / Three.js avec échiquier 3D, API Spring Boot, authentification JWT, communication WebSocket, matchmaking et classement Elo. Persistance PostgreSQL et déploiement Docker sur AWS avec automatisation GitHub Actions, OIDC et SSM.
           </p>
           <p className="mb-3 font-mono">
-            Mise en place de l'observabilité avec Prometheus, Grafana Cloud et Loki : métriques, logs, tableaux de bord, alerting et tests de résilience.
+            Mise en place de l’observabilité avec Prometheus, Grafana Cloud et Loki : métriques, logs, tableaux de bord, alerting et tests de résilience.
           </p>
           <p className="mt-6 text-center font-mono text-sm text-muted-foreground">
-            Démonstration en ligne : ChessMind est accessible à l'adresse chessmind.eu.
+            REXCHESS est en ligne sur chessmind.eu.
           </p>
         </div>
       );
@@ -129,21 +163,24 @@ const projects: Project[] = [
       return (
         <div>
           <TypographyP className="text-center font-mono text-xl">
-            Conception d'un assistant multi-agent pour rechercher, rapprocher et évaluer des annonces issues de plusieurs marketplaces.
+            Conception d’un assistant multi-agent pour rechercher, rapprocher et évaluer des annonces issues de plusieurs marketplaces.
           </TypographyP>
           <TypographyH3 className="my-4 mt-8">Pipeline multi-agent envisagé</TypographyH3>
           <p className="mb-3 font-mono">
-            Décomposer une demande utilisateur en intention, produit cible et caractéristiques techniques ; orchestrer ensuite la recherche multi-sources, la normalisation des annonces, le rapprochement des produits et l'évaluation des prix.
+            Décomposer une demande utilisateur en intention, produit cible et caractéristiques techniques ; orchestrer ensuite la recherche multi-sources, la normalisation des annonces, le rapprochement des produits et l’évaluation des prix.
           </p>
           <p className="mb-3 font-mono">
-            Architecture prévue autour d'agents spécialisés : compréhension de la demande, identification du produit, recherche, matching, évaluation et statistiques. Le matching doit tenir compte des variantes, de l'état, des spécifications et de la qualité des informations disponibles.
+            Architecture prévue autour d’agents spécialisés : compréhension de la demande, identification du produit, recherche, matching, évaluation et statistiques. Le matching doit tenir compte des variantes, de l’état, des spécifications et de la qualité des informations disponibles.
           </p>
-          <TypographyH3 className="my-4 mt-8">Prototype & fiabilité des sources</TypographyH3>
+          <TypographyH3 className="my-4 mt-8">Priorité : la fiabilité du matching</TypographyH3>
           <p className="mb-3 font-mono">
-            Prototype Python avec interface CLI et expérimentation d'un connecteur Leboncoin non officiel. Travail sur la normalisation des résultats, les délais entre requêtes et les contraintes anti-bot rencontrées lors de l'accès aux marketplaces.
+            Le point central est de vérifier qu’une annonce correspond vraiment au produit recherché avant de comparer les prix : modèle, variante, état et caractéristiques.
           </p>
           <p className="mb-3 font-mono">
-            Objectif : détecter les prix atypiques ou suspects, expliquer les correspondances et produire un classement exploitable plutôt qu'une simple liste de résultats.
+            Objectif : détecter les prix atypiques ou suspects, expliquer les correspondances et produire un classement exploitable plutôt qu’une simple liste de résultats.
+          </p>
+          <p className="mt-6 text-center font-mono text-sm text-muted-foreground">
+            Statut : spécifications rédigées ; le MVP est la prochaine étape.
           </p>
         </div>
       );
@@ -152,7 +189,7 @@ const projects: Project[] = [
   {
     id: "local-llm",
     category: "LLM · Performance engineering",
-    title: "Déploiement local & optimisation d'inférence LLM",
+    title: "Déploiement local & optimisation d’inférence LLM",
     src: `${BASE_PATH}/local-llm.png`,
     screenshots: ["local-llm.png"],
     skills: {
@@ -168,11 +205,11 @@ const projects: Project[] = [
           </TypographyP>
           <TypographyH3 className="my-4 mt-8">Déploiement local</TypographyH3>
           <p className="mb-3 font-mono">
-            Mise en place d'environnements Linux, CUDA / Vulkan et llama.cpp pour exécuter des modèles GGUF localement sur une NVIDIA GTX 1660 Ti avec 6 Go de VRAM. Évaluation de plusieurs modèles et niveaux de quantification selon la mémoire, la latence et le débit de génération.
+            Mise en place d’environnements Linux, CUDA / Vulkan et llama.cpp pour exécuter des modèles GGUF localement sur une NVIDIA GTX 1660 Ti avec 6 Go de VRAM. Évaluation de plusieurs modèles et niveaux de quantification selon la mémoire, la latence et le débit de génération.
           </p>
           <TypographyH3 className="my-4 mt-8">Optimisation mesurée</TypographyH3>
           <p className="mb-3 font-mono">
-            Optimisation des paramètres d'inférence et de l'utilisation des ressources. Sur le benchmark réalisé, le débit est passé de 6,6 à 21,2 tokens/s, soit un facteur ×3,2.
+            Optimisation des paramètres d’inférence et de l’utilisation des ressources. Sur le benchmark réalisé, le débit est passé de 6,6 à 21,2 tokens/s, soit un facteur ×3,2.
           </p>
           <p className="mb-3 font-mono">
             Comparaison de formats GGUF et tests de modèles Gemma, Qwen et DeepSeek pour comprendre les compromis entre quantification, qualité, mémoire et vitesse.
@@ -188,10 +225,10 @@ const projects: Project[] = [
     id: "recruitai",
     category: "AI application · SaaS",
     title: "RecruitAI — plateforme de recrutement augmentée",
-    src: `${BASE_PATH}/recruitai.png`,
-    screenshots: ["recruitai.png"],
+    src: `${RAI}/04-entretien-ia.webp`,
+    screenshots: RAI_SHOTS,
     skills: {
-      frontend: [T.react, T.next],
+      frontend: [T.react],
       backend: [T.python, T.django, T.postgres, T.celery, T.redis, T.aws, T.llm],
     },
     live: "",
@@ -199,18 +236,25 @@ const projects: Project[] = [
       return (
         <div>
           <TypographyP className="text-center font-mono text-xl">
-            Plateforme de recrutement intégrant matching de CV, génération de questions et analyse d'entretiens.
+            Plateforme de recrutement intégrant matching de CV, génération de questions et analyse d’entretiens.
           </TypographyP>
+          <ProjectVideo
+            src={`${RAI}/demo.mp4`}
+            poster={`${RAI}/demo-poster.jpg`}
+            caption="Démo complète (3 min) : du recruteur qui publie une offre à l’entretien mené par l’IA, puis noté."
+          />
           <TypographyH3 className="my-4 mt-8">Matching & analyse</TypographyH3>
           <p className="mb-3 font-mono">
-            Développement d'une application full-stack avec backend Django / Python, frontend React, base PostgreSQL et traitements asynchrones. Le produit rapproche les profils des offres et facilite l'analyse des candidatures.
+            Développement d’une application full-stack avec backend Django / Python, frontend React, base PostgreSQL et traitements asynchrones. Le produit rapproche les profils des offres et facilite l’analyse des candidatures.
           </p>
+          <SlideShow images={RAI_SHOTS.slice(0, 3).map((f) => `${RAI}/${f}`)} />
           <TypographyH3 className="my-4 mt-8">Fonctionnalités IA</TypographyH3>
           <p className="mb-3 font-mono">
-            Génération de questions d'entretien, traitement de vidéos, transcription audio et évaluation des réponses. Intégration de Whisper avec une possibilité d'exécution locale en solution de repli.
+            Génération de questions d’entretien, traitement de vidéos, transcription audio et évaluation des réponses. Intégration de Whisper avec une possibilité d’exécution locale en solution de repli.
           </p>
+          <SlideShow images={RAI_SHOTS.slice(3).map((f) => `${RAI}/${f}`)} />
           <p className="mb-3 font-mono">
-            Déploiement et services cloud mobilisant AWS EC2, RDS et S3, avec automatisation CI/CD.
+            Déploiement sur AWS (EC2, base PostgreSQL sur RDS) avec Docker et automatisation CI/CD.
           </p>
         </div>
       );
@@ -219,7 +263,7 @@ const projects: Project[] = [
   {
     id: "sisco-saas",
     category: "Full-stack · AI SaaS",
-    title: "SISCO — plateforme SaaS d'agents IA",
+    title: "SISCO — plateforme SaaS d’agents IA",
     src: `${BASE_PATH}/sisco-saas.png`,
     screenshots: ["sisco-saas.png"],
     skills: {
@@ -231,16 +275,17 @@ const projects: Project[] = [
       return (
         <div>
           <TypographyP className="text-center font-mono text-xl">
-            Plateforme multi-tenant permettant aux entreprises d'accéder à des agents IA et workflows adaptés à leurs usages.
+            Plateforme multi-tenant permettant aux entreprises d’accéder à des agents IA et workflows adaptés à leurs usages.
           </TypographyP>
           <TypographyH3 className="my-4 mt-8">Architecture applicative</TypographyH3>
           <p className="mb-3 font-mono">
-            Contribution au développement d'une application SaaS avec Django, Next.js, PostgreSQL et Docker, déployée sur Elestio. Gestion des espaces de travail et des rôles : SuperAdmin, administrateur de workspace et utilisateur.
+            Contribution au développement d’une application SaaS avec Django, Next.js, PostgreSQL et Docker, déployée sur Elestio. Gestion des espaces de travail et des rôles : SuperAdmin, administrateur de workspace et utilisateur.
           </p>
           <TypographyH3 className="my-4 mt-8">Expérience utilisateur</TypographyH3>
           <p className="mb-3 font-mono">
-            Fonctionnalités de chat avec historique, édition et régénération des réponses, dépôt d'images, speech-to-text et text-to-speech. Intégration de Dify pour exposer des agents et workflows.
+            Fonctionnalités de chat avec historique, édition et régénération des réponses, dépôt d’images, speech-to-text et text-to-speech. Intégration de Dify pour exposer des agents et workflows.
           </p>
+          <IllustrationNote />
         </div>
       );
     },
@@ -260,16 +305,17 @@ const projects: Project[] = [
       return (
         <div>
           <TypographyP className="text-center font-mono text-xl">
-            Application de traitement documentaire automatisant l'extraction de données depuis des fichiers hétérogènes.
+            Application de traitement documentaire automatisant l’extraction de données depuis des fichiers hétérogènes.
           </TypographyP>
           <TypographyH3 className="my-4 mt-8">Pipeline documentaire</TypographyH3>
           <p className="mb-3 font-mono">
-            Développement d'un pipeline OCR et d'extraction pour PDF, documents Office et images, avec schémas d'extraction configurables et règles de validation métier.
+            Développement d’un pipeline OCR et d’extraction pour PDF, documents Office et images, avec schémas d’extraction configurables et règles de validation métier.
           </p>
           <TypographyH3 className="my-4 mt-8">Traitements & contrôle</TypographyH3>
           <p className="mb-3 font-mono">
             Traitements asynchrones avec Celery, ingestion de pièces jointes email, revue humaine des extractions et fonctions de recherche, filtrage et export vers Excel, JSON, CSV et XML.
           </p>
+          <IllustrationNote />
         </div>
       );
     },
