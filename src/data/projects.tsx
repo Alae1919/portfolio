@@ -172,15 +172,12 @@ const projects: Project[] = [
           <p className="mb-3 font-mono">
             Architecture prévue autour d’agents spécialisés : compréhension de la demande, identification du produit, recherche, matching, évaluation et statistiques. Le matching doit tenir compte des variantes, de l’état, des spécifications et de la qualité des informations disponibles.
           </p>
-          <TypographyH3 className="my-4 mt-8">Priorité : la fiabilité du matching</TypographyH3>
+          <TypographyH3 className="my-4 mt-8">Prototype & fiabilité des sources</TypographyH3>
           <p className="mb-3 font-mono">
-            Le point central est de vérifier qu’une annonce correspond vraiment au produit recherché avant de comparer les prix : modèle, variante, état et caractéristiques.
+            Prototype Python avec interface CLI et expérimentation d’un connecteur Leboncoin non officiel. Travail sur la normalisation des résultats, les délais entre requêtes et les contraintes anti-bot rencontrées lors de l’accès aux marketplaces.
           </p>
           <p className="mb-3 font-mono">
             Objectif : détecter les prix atypiques ou suspects, expliquer les correspondances et produire un classement exploitable plutôt qu’une simple liste de résultats.
-          </p>
-          <p className="mt-6 text-center font-mono text-sm text-muted-foreground">
-            Statut : spécifications rédigées ; le MVP est la prochaine étape.
           </p>
         </div>
       );

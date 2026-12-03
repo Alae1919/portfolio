@@ -13,7 +13,6 @@ const config = {
   ],
   author: "Alae El Haouat",
   tagline: "Ingénieur logiciel · Full-Stack, IA & Cloud",
-  // À confirmer avant publication.
   email: "alaeelhaouat5@gmail.com",
   // Remplacer par le domaine définitif au déploiement.
   site: process.env.NEXT_PUBLIC_SITE_URL || "https://example.com",
