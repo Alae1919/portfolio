@@ -9,16 +9,26 @@ const BASE_PATH = "/assets/projects-screenshots/alae";
 const CHESS = `${BASE_PATH}/rexchess`;
 const RAI = `${BASE_PATH}/recruitai`;
 
-// Real captures: REXCHESS from the production build of its main branch,
-// RecruitAI from the demo recording in its repo (frontend/recrutai/public/assets).
-const CHESS_SHOTS = [
-  "01-accueil-jeu.webp",
+// Real captures. REXCHESS: the app screens come from chessmind.eu (tools/demo-video/portfolio.mjs
+// in the chess repo), the landing acts from a build of its main branch. RecruitAI: the demo
+// recording in its repo (frontend/recrutai/public/assets).
+const CHESS_APP = [
+  "08-prod-partie-3d.webp",
+  "09-prod-partie-2d-analyse.webp",
+  "10-prod-indice.webp",
+  "11-prod-en-ligne-chat.webp",
+  "12-prod-victoire.webp",
+  "13-prod-profil.webp",
+  "07-prod-accueil.webp",
+];
+const CHESS_LANDING = [
   "02-landing-64-cases.webp",
   "03-landing-un-coup.webp",
   "04-landing-recherche.webp",
   "05-landing-consequence.webp",
   "06-landing-finale.webp",
 ];
+const CHESS_SHOTS = [...CHESS_APP, ...CHESS_LANDING];
 const RAI_SHOTS = [
   "01-offres.webp",
   "02-questions.webp",
@@ -107,7 +117,7 @@ const projects: Project[] = [
     id: "chessmind",
     category: "Software engineering · IA",
     title: "REXCHESS — moteur d’échecs & plateforme 3D",
-    src: `${CHESS}/01-accueil-jeu.webp`,
+    src: `${CHESS}/08-prod-partie-3d.webp`,
     screenshots: CHESS_SHOTS,
     skills: {
       frontend: [T.angular, T.three],
@@ -122,15 +132,23 @@ const projects: Project[] = [
             Un moteur d’échecs Java enrichi par un évaluateur NNUE, intégré à une plateforme web 3D déployée en production.
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
-          <SlideShow images={CHESS_SHOTS.slice(0, 2).map((f) => `${CHESS}/${f}`)} />
+          <ProjectVideo
+            src={`${CHESS}/demo.mp4`}
+            poster={`${CHESS}/demo-poster.jpg`}
+            caption="Démo enregistrée sur chessmind.eu (1 min 48) : inscription, partie contre l’IA avec analyse en temps réel, partie en ligne entre deux navigateurs, profil."
+          />
+          <SlideShow images={CHESS_APP.map((f) => `${CHESS}/${f}`)} />
           <TypographyH3 className="my-4 mt-8">Moteur de jeu & recherche</TypographyH3>
           <p className="mb-3 font-mono">
             Développement d’un moteur Java basé sur les bitboards et une recherche alpha-bêta. Optimisations intégrées : Principal Variation Search, Iterative Deepening, Zobrist Hashing, Late Move Reductions, Null-Move Pruning et Quiescence Search.
           </p>
           <p className="mb-3 font-mono">
+            Six niveaux de jeu, calibrés en faisant jouer chaque niveau contre Stockfish bridé : d’environ 1100 à environ 2900 Elo, sur l’échelle de Stockfish.
+          </p>
+          <p className="mb-3 font-mono">
             Entraînement d’un évaluateur NNUE avec PyTorch sur environ 19 millions de positions Lichess annotées par Stockfish, puis intégration au moteur Java. Les tests comparatifs internes ont mesuré un gain de +145 Elo par rapport à l’évaluation classique du moteur ; ce résultat n’est pas une cote Elo absolue ni une comparaison externe.
           </p>
-          <SlideShow images={CHESS_SHOTS.slice(2).map((f) => `${CHESS}/${f}`)} />
+          <SlideShow images={CHESS_LANDING.map((f) => `${CHESS}/${f}`)} />
           <p className="mb-3 text-center font-mono text-sm text-muted-foreground">
             La page d’accueil raconte la recherche du moteur en cinq actes ; les coups et les branches affichés proviennent d’une trace réelle du moteur.
           </p>
