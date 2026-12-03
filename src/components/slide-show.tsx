@@ -24,13 +24,17 @@ const spring = { type: "spring", stiffness: 320, damping: 30 } as const;
  * resizes the track to the active slide, so shorter images don't inherit dead
  * space from a taller sibling — no matte or uniform frame needed.
  */
+const DEFAULT_ALT = "Capture d’écran du projet";
+
 const Frame = ({
   image,
+  alt = DEFAULT_ALT,
   onZoom,
   priority,
   onImageLoad,
 }: {
   image: string;
+  alt?: string;
   onZoom: () => void;
   priority?: boolean;
   onImageLoad?: () => void;
@@ -43,12 +47,12 @@ const Frame = ({
     whileHover="hover"
     whileTap={{ scale: 0.992 }}
     transition={spring}
-    aria-label="Agrandir la capture"
+    aria-label={`Agrandir : ${alt}`}
     className="group/frame relative block w-full cursor-zoom-in overflow-hidden rounded-xl border border-border outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
   >
     <Image
       src={image}
-      alt="Capture d’écran du projet"
+      alt={alt}
       width={1600}
       height={1000}
       priority={priority}
@@ -67,12 +71,13 @@ const Frame = ({
       className="pointer-events-none absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-3 py-1.5 text-xs font-mono text-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md"
     >
       <Maximize2 className="h-3.5 w-3.5" strokeWidth={2} />
-      Expand
+      Agrandir
     </motion.span>
   </motion.button>
 );
 
-const SlideShow = ({ images }: { images: string[] }) => {
+/** `alts`, same order as `images`: what each screenshot shows, for screen readers. */
+const SlideShow = ({ images, alts = [] }: { images: string[]; alts?: string[] }) => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const isOpen = selectedIndex !== null;
   const multiple = images.length > 1;
@@ -131,6 +136,7 @@ const SlideShow = ({ images }: { images: string[] }) => {
               <SplideSlide key={image}>
                 <Frame
                   image={image}
+                  alt={alts[idx]}
                   priority={idx === 0}
                   onZoom={() => setSelectedIndex(idx)}
                   onImageLoad={remeasure}
@@ -160,15 +166,15 @@ const SlideShow = ({ images }: { images: string[] }) => {
         </Splide>
       ) : (
         <div className="my-2">
-          <Frame image={images[0]} priority onZoom={() => setSelectedIndex(0)} />
+          <Frame image={images[0]} alt={alts[0]} priority onZoom={() => setSelectedIndex(0)} />
         </div>
       )}
 
       <Dialog open={isOpen} onOpenChange={(open) => !open && setSelectedIndex(null)}>
         <DialogContent className="max-w-[95vw] border-none bg-transparent p-0 shadow-none sm:max-w-[92vw] [&>button]:right-2 [&>button]:top-2 [&>button]:z-10 [&>button]:rounded-full [&>button]:border [&>button]:border-white/15 [&>button]:bg-black/50 [&>button]:p-2 [&>button]:text-white/90 [&>button]:opacity-100 [&>button]:backdrop-blur-md sm:[&>button]:right-3 sm:[&>button]:top-3">
           <DialogHeader className="sr-only">
-            <DialogTitle>Screenshot</DialogTitle>
-            <DialogDescription>Zoomed project screenshot</DialogDescription>
+            <DialogTitle>Capture d’écran</DialogTitle>
+            <DialogDescription>{isOpen ? alts[selectedIndex] ?? DEFAULT_ALT : DEFAULT_ALT}</DialogDescription>
           </DialogHeader>
 
           <div
@@ -187,7 +193,7 @@ const SlideShow = ({ images }: { images: string[] }) => {
                 {isOpen && (
                   <Image
                     src={images[selectedIndex]}
-                    alt="Capture d’écran du projet"
+                    alt={alts[selectedIndex] ?? DEFAULT_ALT}
                     width={1920}
                     height={1200}
                     className="h-auto max-h-[88vh] w-auto max-w-full rounded-xl ring-1 ring-white/10 shadow-2xl"

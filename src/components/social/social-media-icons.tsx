@@ -2,14 +2,14 @@
 
 import { useInView } from "motion/react";
 import React, { useRef } from "react";
-import { Button } from "../ui/button";
+import { buttonVariants } from "../ui/button";
 import { SiGithub, SiInstagram, SiLinkedin, SiX } from "react-icons/si";
 import { config } from "@/data/config";
 import Link from "next/link";
 
 const BUTTONS = [
   {
-    name: "Github",
+    name: "GitHub",
     href: config.social.github,
     icon: <SiGithub size={"24"} color={"#fff"} />,
   },
@@ -37,8 +37,10 @@ const SocialMediaButtons = () => {
     <div ref={ref} className="z-10">
       {show &&
         BUTTONS.filter((button) => Boolean(button.href)).map((button) => (
-          <Link href={button.href} key={button.name} target="_blank">
-            <Button variant={"ghost"}>{button.icon}</Button>
+          // one interactive element with a name: the link itself, styled as a button
+          <Link href={button.href} key={button.name} target="_blank" rel="noopener noreferrer" aria-label={button.name}
+            className={buttonVariants({ variant: "ghost" })}>
+            <span aria-hidden="true">{button.icon}</span>
           </Link>
         ))}
     </div>

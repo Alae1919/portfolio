@@ -38,6 +38,30 @@ const RAI_SHOTS = [
   "06-evaluation.webp",
 ];
 
+
+// What each screenshot shows (alt text for screen readers and for search engines).
+const ALT: Record<string, string> = {
+  "02-landing-64-cases.webp": "Page d’accueil REXCHESS, acte I : un roi sous un projecteur, « 64 squares. Infinite possibilities. »",
+  "03-landing-un-coup.webp": "Acte II : une main joue un cavalier, « You see a move. »",
+  "04-landing-recherche.webp": "Acte III : les branches de la recherche du moteur dessinées sur l’échiquier",
+  "05-landing-consequence.webp": "Acte IV : l’échiquier en perspective, « Every move has a consequence. »",
+  "06-landing-finale.webp": "Acte V : deux rois face à face et le bouton « Play now »",
+  "07-prod-accueil.webp": "Choix de l’adversaire : IA à six niveaux, partie locale ou en ligne, options de jeu",
+  "08-prod-partie-3d.webp": "Partie contre l’IA en 3D sur chessmind.eu : échiquier sur un bureau, barre d’évaluation à gauche",
+  "09-prod-partie-2d-analyse.webp": "Partie contre l’IA sur l’échiquier 2D avec l’évaluation en temps réel et la notation des coups",
+  "10-prod-indice.webp": "Le bouton Indice : le moteur suggère un coup, case de départ et cases possibles en surbrillance",
+  "11-prod-en-ligne-chat.webp": "Partie en ligne entre deux joueurs, avec le chat ouvert",
+  "12-prod-victoire.webp": "Fin de partie en ligne : « Victoire, échec et mat, +16 Elo »",
+  "13-prod-profil.webp": "Profil joueur : parties jouées, taux de victoire, Elo actuel et historique récent",
+  "01-offres.webp": "RecruitAI, espace recruteur : tableau des offres avec candidatures, présélectionnés et scores moyens",
+  "02-questions.webp": "Questions d’entretien générées pour une offre, versionnées et verrouillables",
+  "03-profil-ia.webp": "Fiche candidat avec score de correspondance et évaluation de l’IA",
+  "04-entretien-ia.webp": "Entretien vidéo mené par l’avatar IA, avec la transcription en direct",
+  "05-entretiens-notes.webp": "Liste des entretiens côté recruteur, déjà notés par l’IA",
+  "06-evaluation.webp": "Évaluation détaillée d’un entretien : note globale, note par réponse et décision modifiable",
+};
+const alts = (files: string[]) => files.map((f) => ALT[f] ?? "Capture d’écran du projet");
+
 // Internship work: the app isn’t public, so the cover stays an illustration.
 const IllustrationNote = () => (
   <p className="mt-6 text-center font-mono text-sm text-muted-foreground">
@@ -112,6 +136,7 @@ export type Project = {
   live: string;
 };
 
+// Order: the projects with a live demo first.
 const projects: Project[] = [
   {
     id: "chessmind",
@@ -137,7 +162,7 @@ const projects: Project[] = [
             poster={`${CHESS}/demo-poster.jpg`}
             caption="Démo enregistrée sur chessmind.eu (1 min 48) : inscription, partie contre l’IA avec analyse en temps réel, partie en ligne entre deux navigateurs, profil."
           />
-          <SlideShow images={CHESS_APP.map((f) => `${CHESS}/${f}`)} />
+          <SlideShow images={CHESS_APP.map((f) => `${CHESS}/${f}`)} alts={alts(CHESS_APP)} />
           <TypographyH3 className="my-4 mt-8">Moteur de jeu & recherche</TypographyH3>
           <p className="mb-3 font-mono">
             Développement d’un moteur Java basé sur les bitboards et une recherche alpha-bêta. Optimisations intégrées : Principal Variation Search, Iterative Deepening, Zobrist Hashing, Late Move Reductions, Null-Move Pruning et Quiescence Search.
@@ -148,7 +173,7 @@ const projects: Project[] = [
           <p className="mb-3 font-mono">
             Entraînement d’un évaluateur NNUE avec PyTorch sur environ 19 millions de positions Lichess annotées par Stockfish, puis intégration au moteur Java. Les tests comparatifs internes ont mesuré un gain de +145 Elo par rapport à l’évaluation classique du moteur ; ce résultat n’est pas une cote Elo absolue ni une comparaison externe.
           </p>
-          <SlideShow images={CHESS_LANDING.map((f) => `${CHESS}/${f}`)} />
+          <SlideShow images={CHESS_LANDING.map((f) => `${CHESS}/${f}`)} alts={alts(CHESS_LANDING)} />
           <p className="mb-3 text-center font-mono text-sm text-muted-foreground">
             La page d’accueil raconte la recherche du moteur en cinq actes ; les coups et les branches affichés proviennent d’une trace réelle du moteur.
           </p>
@@ -161,6 +186,45 @@ const projects: Project[] = [
           </p>
           <p className="mt-6 text-center font-mono text-sm text-muted-foreground">
             REXCHESS est en ligne sur chessmind.eu.
+          </p>
+        </div>
+      );
+    },
+  },
+  {
+    id: "recruitai",
+    category: "AI application · SaaS",
+    title: "RecruitAI — plateforme de recrutement augmentée",
+    src: `${RAI}/04-entretien-ia.webp`,
+    screenshots: RAI_SHOTS,
+    skills: {
+      frontend: [T.react],
+      backend: [T.python, T.django, T.postgres, T.celery, T.redis, T.aws, T.llm],
+    },
+    live: "",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="text-center font-mono text-xl">
+            Plateforme de recrutement intégrant matching de CV, génération de questions et analyse d’entretiens.
+          </TypographyP>
+          <ProjectVideo
+            src={`${RAI}/demo.mp4`}
+            poster={`${RAI}/demo-poster.jpg`}
+            caption="Démo complète (3 min) : du recruteur qui publie une offre à l’entretien mené par l’IA, puis noté."
+          />
+          <TypographyH3 className="my-4 mt-8">Matching & analyse</TypographyH3>
+          <p className="mb-3 font-mono">
+            Développement d’une application full-stack avec backend Django / Python, frontend React, base PostgreSQL et traitements asynchrones. Le produit rapproche les profils des offres et facilite l’analyse des candidatures.
+          </p>
+          <SlideShow images={RAI_SHOTS.slice(0, 3).map((f) => `${RAI}/${f}`)} alts={alts(RAI_SHOTS.slice(0, 3))} />
+          <TypographyH3 className="my-4 mt-8">Fonctionnalités IA</TypographyH3>
+          <p className="mb-3 font-mono">
+            Génération de questions d’entretien, traitement de vidéos, transcription audio et évaluation des réponses. Intégration de Whisper avec une possibilité d’exécution locale en solution de repli.
+          </p>
+          <SlideShow images={RAI_SHOTS.slice(3).map((f) => `${RAI}/${f}`)} alts={alts(RAI_SHOTS.slice(3))} />
+          <p className="mb-3 font-mono">
+            Déploiement sur AWS (EC2, base PostgreSQL sur RDS) avec Docker et automatisation CI/CD.
           </p>
         </div>
       );
@@ -231,45 +295,6 @@ const projects: Project[] = [
           </p>
           <p className="mt-6 font-mono text-sm text-muted-foreground">
             Le facteur ×3,2 correspond à une mesure sur la configuration locale testée ; les performances varient selon le modèle, la quantification et les paramètres.
-          </p>
-        </div>
-      );
-    },
-  },
-  {
-    id: "recruitai",
-    category: "AI application · SaaS",
-    title: "RecruitAI — plateforme de recrutement augmentée",
-    src: `${RAI}/04-entretien-ia.webp`,
-    screenshots: RAI_SHOTS,
-    skills: {
-      frontend: [T.react],
-      backend: [T.python, T.django, T.postgres, T.celery, T.redis, T.aws, T.llm],
-    },
-    live: "",
-    get content() {
-      return (
-        <div>
-          <TypographyP className="text-center font-mono text-xl">
-            Plateforme de recrutement intégrant matching de CV, génération de questions et analyse d’entretiens.
-          </TypographyP>
-          <ProjectVideo
-            src={`${RAI}/demo.mp4`}
-            poster={`${RAI}/demo-poster.jpg`}
-            caption="Démo complète (3 min) : du recruteur qui publie une offre à l’entretien mené par l’IA, puis noté."
-          />
-          <TypographyH3 className="my-4 mt-8">Matching & analyse</TypographyH3>
-          <p className="mb-3 font-mono">
-            Développement d’une application full-stack avec backend Django / Python, frontend React, base PostgreSQL et traitements asynchrones. Le produit rapproche les profils des offres et facilite l’analyse des candidatures.
-          </p>
-          <SlideShow images={RAI_SHOTS.slice(0, 3).map((f) => `${RAI}/${f}`)} />
-          <TypographyH3 className="my-4 mt-8">Fonctionnalités IA</TypographyH3>
-          <p className="mb-3 font-mono">
-            Génération de questions d’entretien, traitement de vidéos, transcription audio et évaluation des réponses. Intégration de Whisper avec une possibilité d’exécution locale en solution de repli.
-          </p>
-          <SlideShow images={RAI_SHOTS.slice(3).map((f) => `${RAI}/${f}`)} />
-          <p className="mb-3 font-mono">
-            Déploiement sur AWS (EC2, base PostgreSQL sur RDS) avec Docker et automatisation CI/CD.
           </p>
         </div>
       );

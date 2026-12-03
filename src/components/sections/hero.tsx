@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import React from "react";
-import { Button } from "../ui/button";
+import { buttonVariants } from "../ui/button";
 import { ArrowDown } from "lucide-react";
 import {
   Tooltip,
@@ -91,24 +91,17 @@ const HeroSection = () => {
               </Blur>
             </div>
             <div className="mt-8 flex flex-col gap-3 w-fit">
-              <Link href="#projects" className="flex-1">
-                <Box animate={!isLoading} delay={2}>
-                  <Button className="flex items-center gap-2 w-full">
-                    <ArrowDown size={22} />
-                    <p>Découvrir mes projets</p>
-                  </Button>
-                </Box>
-              </Link>
+              <Box animate={!isLoading} delay={2}>
+                <Link href="#projects" className={cn(buttonVariants(), "flex items-center gap-2 w-full cursor-can-hover")}>
+                  <ArrowDown size={22} aria-hidden="true" />
+                  <span>Découvrir mes projets</span>
+                </Link>
+              </Box>
               <div className="md:self-start flex gap-3">
                 <Tooltip delayDuration={300}>
                   <TooltipTrigger asChild>
-                    <Link href={"#contact"}>
-                      <Button
-                        variant={"outline"}
-                        className="block w-full overflow-hidden"
-                      >
-                        Me contacter
-                      </Button>
+                    <Link href={"#contact"} className={cn(buttonVariants({ variant: "outline" }), "block w-full overflow-hidden cursor-can-hover")}>
+                      Me contacter
                     </Link>
                   </TooltipTrigger>
                   <TooltipContent side="bottom">
@@ -120,20 +113,20 @@ const HeroSection = () => {
                   <Link
                     href={config.social.github}
                     target="_blank"
-                    className="cursor-can-hover"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
+                    className={cn(buttonVariants({ variant: "outline" }), "cursor-can-hover")}
                   >
-                    <Button variant={"outline"}>
-                      <SiGithub size={24} />
-                    </Button>
+                    <SiGithub size={24} aria-hidden="true" />
                   </Link>
                   <Link
                     href={config.social.linkedin}
                     target="_blank"
-                    className="cursor-can-hover"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    className={cn(buttonVariants({ variant: "outline" }), "cursor-can-hover")}
                   >
-                    <Button variant={"outline"}>
-                      <SiLinkedin size={24} />
-                    </Button>
+                    <SiLinkedin size={24} aria-hidden="true" />
                   </Link>
                 </div>
               </div>
