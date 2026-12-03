@@ -1,0 +1,279 @@
+import SlideShow from "@/components/slide-show";
+import { TypographyH3, TypographyP } from "@/components/ui/typography";
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+const BASE_PATH = "/assets/projects-screenshots/alae";
+
+const ProjectsLinks = ({ live, repo }: { live?: string; repo?: string }) => (
+  <div className="my-4 mb-8 flex flex-wrap items-center gap-3">
+    {live && (
+      <Link className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground" rel="noopener noreferrer" target="_blank" href={live}>
+        Voir le projet <ArrowUpRight className="h-4 w-4" />
+      </Link>
+    )}
+    {repo && (
+      <Link className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm" rel="noopener noreferrer" target="_blank" href={repo}>
+        Code source <ArrowUpRight className="h-4 w-4" />
+      </Link>
+    )}
+  </div>
+);
+
+export type Skill = {
+  title: string;
+  bg: string;
+  fg: string;
+  icon: ReactNode;
+};
+const tech = (title: string, mark: string): Skill => ({
+  title,
+  bg: "black",
+  fg: "white",
+  icon: <span className="text-[10px] font-semibold tracking-tight">{mark}</span>,
+});
+
+const T = {
+  java: tech("Java", "JAVA"),
+  python: tech("Python", "PY"),
+  angular: tech("Angular", "NG"),
+  three: tech("Three.js", "3D"),
+  spring: tech("Spring Boot", "SB"),
+  postgres: tech("PostgreSQL", "PG"),
+  docker: tech("Docker", "DK"),
+  aws: tech("AWS", "AWS"),
+  github: tech("GitHub Actions", "CI"),
+  grafana: tech("Grafana", "GF"),
+  prometheus: tech("Prometheus", "PR"),
+  loki: tech("Loki", "LO"),
+  pytorch: tech("PyTorch", "PT"),
+  llama: tech("llama.cpp", "LL"),
+  gguf: tech("GGUF", "Q"),
+  django: tech("Django", "DJ"),
+  next: tech("Next.js", "N"),
+  react: tech("React", "R"),
+  celery: tech("Celery", "CY"),
+  redis: tech("Redis", "RD"),
+  ocr: tech("OCR", "OCR"),
+  embeddings: tech("Embeddings / NLP", "NLP"),
+  llm: tech("LLM", "AI"),
+  pythoncli: tech("Python CLI", "CLI"),
+};
+
+export type Project = {
+  id: string;
+  category: string;
+  title: string;
+  src: string;
+  screenshots: string[];
+  skills: { frontend: Skill[]; backend: Skill[] };
+  content: ReactNode;
+  github?: string;
+  live: string;
+};
+
+const projects: Project[] = [
+  {
+    id: "chessmind",
+    category: "Software engineering · IA",
+    title: "ChessMind — moteur d'échecs & plateforme 3D",
+    src: `${BASE_PATH}/chessmind.png`,
+    screenshots: ["chessmind.png"],
+    skills: {
+      frontend: [T.angular, T.three],
+      backend: [T.java, T.spring, T.postgres, T.docker, T.aws, T.github, T.grafana, T.prometheus, T.loki],
+    },
+    live: "https://chessmind.eu/",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="text-center font-mono text-xl">
+            Un moteur d'échecs Java enrichi par un évaluateur NNUE, intégré à une plateforme web 3D déployée en production.
+          </TypographyP>
+          <ProjectsLinks live={this.live} />
+          <TypographyH3 className="my-4 mt-8">Moteur de jeu & recherche</TypographyH3>
+          <p className="mb-3 font-mono">
+            Développement d'un moteur Java basé sur les bitboards et une recherche alpha-bêta. Optimisations intégrées : Principal Variation Search, Iterative Deepening, Zobrist Hashing, Late Move Reductions, Null-Move Pruning et Quiescence Search.
+          </p>
+          <p className="mb-3 font-mono">
+            Entraînement d'un évaluateur NNUE avec PyTorch sur environ 19 millions de positions Lichess annotées par Stockfish, puis intégration au moteur Java. Les tests comparatifs internes ont mesuré un gain de +145 Elo par rapport à l'évaluation classique du moteur ; ce résultat n'est pas une cote Elo absolue ni une comparaison externe.
+          </p>
+          <SlideShow images={[`${BASE_PATH}/chessmind.png`]} />
+          <TypographyH3 className="my-4 mt-8">Plateforme full-stack & déploiement</TypographyH3>
+          <p className="mb-3 font-mono">
+            Interface Angular / Three.js avec échiquier 3D, API Spring Boot, authentification JWT, communication WebSocket, matchmaking et classement Elo. Persistance PostgreSQL et déploiement Docker sur AWS avec automatisation GitHub Actions, OIDC et SSM.
+          </p>
+          <p className="mb-3 font-mono">
+            Mise en place de l'observabilité avec Prometheus, Grafana Cloud et Loki : métriques, logs, tableaux de bord, alerting et tests de résilience.
+          </p>
+          <p className="mt-6 text-center font-mono text-sm text-muted-foreground">
+            Démonstration en ligne : ChessMind est accessible à l'adresse chessmind.eu.
+          </p>
+        </div>
+      );
+    },
+  },
+  {
+    id: "supply-agent",
+    category: "AI engineering · Projet en cours",
+    title: "Supply Agent — recherche et intelligence des prix",
+    src: `${BASE_PATH}/supply-agent.png`,
+    screenshots: ["supply-agent.png"],
+    skills: {
+      frontend: [T.pythoncli],
+      backend: [T.python, T.llm, T.embeddings, T.redis],
+    },
+    live: "",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="text-center font-mono text-xl">
+            Conception d'un assistant multi-agent pour rechercher, rapprocher et évaluer des annonces issues de plusieurs marketplaces.
+          </TypographyP>
+          <TypographyH3 className="my-4 mt-8">Pipeline multi-agent envisagé</TypographyH3>
+          <p className="mb-3 font-mono">
+            Décomposer une demande utilisateur en intention, produit cible et caractéristiques techniques ; orchestrer ensuite la recherche multi-sources, la normalisation des annonces, le rapprochement des produits et l'évaluation des prix.
+          </p>
+          <p className="mb-3 font-mono">
+            Architecture prévue autour d'agents spécialisés : compréhension de la demande, identification du produit, recherche, matching, évaluation et statistiques. Le matching doit tenir compte des variantes, de l'état, des spécifications et de la qualité des informations disponibles.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Prototype & fiabilité des sources</TypographyH3>
+          <p className="mb-3 font-mono">
+            Prototype Python avec interface CLI et expérimentation d'un connecteur Leboncoin non officiel. Travail sur la normalisation des résultats, les délais entre requêtes et les contraintes anti-bot rencontrées lors de l'accès aux marketplaces.
+          </p>
+          <p className="mb-3 font-mono">
+            Objectif : détecter les prix atypiques ou suspects, expliquer les correspondances et produire un classement exploitable plutôt qu'une simple liste de résultats.
+          </p>
+        </div>
+      );
+    },
+  },
+  {
+    id: "local-llm",
+    category: "LLM · Performance engineering",
+    title: "Déploiement local & optimisation d'inférence LLM",
+    src: `${BASE_PATH}/local-llm.png`,
+    screenshots: ["local-llm.png"],
+    skills: {
+      frontend: [],
+      backend: [T.python, T.llama, T.gguf, T.pytorch],
+    },
+    live: "",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="text-center font-mono text-xl">
+            Expérimentation et optimisation de modèles de langage sur une machine personnelle à ressources GPU limitées.
+          </TypographyP>
+          <TypographyH3 className="my-4 mt-8">Déploiement local</TypographyH3>
+          <p className="mb-3 font-mono">
+            Mise en place d'environnements Linux, CUDA / Vulkan et llama.cpp pour exécuter des modèles GGUF localement sur une NVIDIA GTX 1660 Ti avec 6 Go de VRAM. Évaluation de plusieurs modèles et niveaux de quantification selon la mémoire, la latence et le débit de génération.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Optimisation mesurée</TypographyH3>
+          <p className="mb-3 font-mono">
+            Optimisation des paramètres d'inférence et de l'utilisation des ressources. Sur le benchmark réalisé, le débit est passé de 6,6 à 21,2 tokens/s, soit un facteur ×3,2.
+          </p>
+          <p className="mb-3 font-mono">
+            Comparaison de formats GGUF et tests de modèles Gemma, Qwen et DeepSeek pour comprendre les compromis entre quantification, qualité, mémoire et vitesse.
+          </p>
+          <p className="mt-6 font-mono text-sm text-muted-foreground">
+            Le facteur ×3,2 correspond à une mesure sur la configuration locale testée ; les performances varient selon le modèle, la quantification et les paramètres.
+          </p>
+        </div>
+      );
+    },
+  },
+  {
+    id: "recruitai",
+    category: "AI application · SaaS",
+    title: "RecruitAI — plateforme de recrutement augmentée",
+    src: `${BASE_PATH}/recruitai.png`,
+    screenshots: ["recruitai.png"],
+    skills: {
+      frontend: [T.react, T.next],
+      backend: [T.python, T.django, T.postgres, T.celery, T.redis, T.aws, T.llm],
+    },
+    live: "",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="text-center font-mono text-xl">
+            Plateforme de recrutement intégrant matching de CV, génération de questions et analyse d'entretiens.
+          </TypographyP>
+          <TypographyH3 className="my-4 mt-8">Matching & analyse</TypographyH3>
+          <p className="mb-3 font-mono">
+            Développement d'une application full-stack avec backend Django / Python, frontend React, base PostgreSQL et traitements asynchrones. Le produit rapproche les profils des offres et facilite l'analyse des candidatures.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Fonctionnalités IA</TypographyH3>
+          <p className="mb-3 font-mono">
+            Génération de questions d'entretien, traitement de vidéos, transcription audio et évaluation des réponses. Intégration de Whisper avec une possibilité d'exécution locale en solution de repli.
+          </p>
+          <p className="mb-3 font-mono">
+            Déploiement et services cloud mobilisant AWS EC2, RDS et S3, avec automatisation CI/CD.
+          </p>
+        </div>
+      );
+    },
+  },
+  {
+    id: "sisco-saas",
+    category: "Full-stack · AI SaaS",
+    title: "SISCO — plateforme SaaS d'agents IA",
+    src: `${BASE_PATH}/sisco-saas.png`,
+    screenshots: ["sisco-saas.png"],
+    skills: {
+      frontend: [T.next, T.react],
+      backend: [T.python, T.django, T.postgres, T.docker, T.llm],
+    },
+    live: "",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="text-center font-mono text-xl">
+            Plateforme multi-tenant permettant aux entreprises d'accéder à des agents IA et workflows adaptés à leurs usages.
+          </TypographyP>
+          <TypographyH3 className="my-4 mt-8">Architecture applicative</TypographyH3>
+          <p className="mb-3 font-mono">
+            Contribution au développement d'une application SaaS avec Django, Next.js, PostgreSQL et Docker, déployée sur Elestio. Gestion des espaces de travail et des rôles : SuperAdmin, administrateur de workspace et utilisateur.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Expérience utilisateur</TypographyH3>
+          <p className="mb-3 font-mono">
+            Fonctionnalités de chat avec historique, édition et régénération des réponses, dépôt d'images, speech-to-text et text-to-speech. Intégration de Dify pour exposer des agents et workflows.
+          </p>
+        </div>
+      );
+    },
+  },
+  {
+    id: "sisco-docs",
+    category: "Document AI · Automation",
+    title: "SISCO — extraction intelligente de documents",
+    src: `${BASE_PATH}/sisco-docs.png`,
+    screenshots: ["sisco-docs.png"],
+    skills: {
+      frontend: [T.next, T.react],
+      backend: [T.python, T.django, T.celery, T.ocr, T.postgres],
+    },
+    live: "",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="text-center font-mono text-xl">
+            Application de traitement documentaire automatisant l'extraction de données depuis des fichiers hétérogènes.
+          </TypographyP>
+          <TypographyH3 className="my-4 mt-8">Pipeline documentaire</TypographyH3>
+          <p className="mb-3 font-mono">
+            Développement d'un pipeline OCR et d'extraction pour PDF, documents Office et images, avec schémas d'extraction configurables et règles de validation métier.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Traitements & contrôle</TypographyH3>
+          <p className="mb-3 font-mono">
+            Traitements asynchrones avec Celery, ingestion de pièces jointes email, revue humaine des extractions et fonctions de recherche, filtrage et export vers Excel, JSON, CSV et XML.
+          </p>
+        </div>
+      );
+    },
+  },
+];
+
+export default projects;
