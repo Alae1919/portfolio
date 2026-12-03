@@ -38,7 +38,7 @@ const HeroSection = () => {
             "h-[calc(100dvh-3rem)] md:h-[calc(100dvh-4rem)] z-[2]",
             "col-span-1",
             "flex flex-col justify-start md:justify-center items-center md:items-start",
-            "pt-28 sm:pb-16 md:p-20 lg:p-24 xl:p-28"
+            "px-6 pt-28 sm:pb-16 md:p-20 lg:p-24 xl:p-28"
           )}
         >
           <div className="flex flex-col">
@@ -61,7 +61,7 @@ const HeroSection = () => {
                     <h1
                       className={cn(
                         "-ml-[6px] leading-none text-transparent text-slate-800 text-left",
-                        "font-bold text-7xl md:text-7xl lg:text-8xl xl:text-9xl",
+                        "font-bold text-6xl sm:text-7xl md:text-7xl lg:text-8xl xl:text-9xl",
                         "cursor-default text-edge-outline font-display "
                       )}
                     >

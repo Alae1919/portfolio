@@ -18,7 +18,7 @@ function Footer() {
         <Suspense fallback={null}>
           <CopyrightYear />
         </Suspense>{" "}
-        {config.author}. All rights reserved.
+        {config.author}. Tous droits réservés.
       </p>
       <SocialMediaButtons />
       {footer.length > 0 && (

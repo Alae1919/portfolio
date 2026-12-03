@@ -11,7 +11,9 @@ export const SectionHeader = ({ id, title, desc, className }: { id: string, titl
         <BoxReveal width="100%">
           <h2
             className={cn(
-              "text-4xl text-center md:text-7xl font-bold",
+              // Unbounded's glyphs are taller than a 1.0 line box, and BoxReveal clips
+              // with overflow:hidden — keep some leading so two-line titles aren't cut.
+              "text-4xl text-center md:text-7xl font-bold leading-[1.15] md:leading-[1.15] pb-1",
               "text-foreground"
             )}
           >

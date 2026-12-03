@@ -88,7 +88,9 @@ function ResponsiveDialogContent({
 
   return (
     <DrawerContent className={className}>
-      <ScrollArea className="max-h-[85vh] px-4 pb-4 overflow-y-auto!" data-lenis-prevent>{children}</ScrollArea>
+      {/* Radix wraps content in display:table, which grows to the widest child and
+          breaks truncation on phones; a block wrapper keeps it at the drawer width. */}
+      <ScrollArea className="max-h-[85vh] px-4 pb-4 overflow-y-auto! [&>[data-radix-scroll-area-viewport]>div]:!block" data-lenis-prevent>{children}</ScrollArea>
     </DrawerContent>
   );
 }

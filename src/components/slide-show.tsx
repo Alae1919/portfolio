@@ -43,12 +43,12 @@ const Frame = ({
     whileHover="hover"
     whileTap={{ scale: 0.992 }}
     transition={spring}
-    aria-label="Open screenshot"
+    aria-label="Agrandir la capture"
     className="group/frame relative block w-full cursor-zoom-in overflow-hidden rounded-xl border border-border outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
   >
     <Image
       src={image}
-      alt="Project screenshot"
+      alt="Capture d’écran du projet"
       width={1600}
       height={1000}
       priority={priority}
@@ -143,14 +143,14 @@ const SlideShow = ({ images }: { images: string[] }) => {
             <button
               type="button"
               className="splide__arrow splide__arrow--prev"
-              aria-label="Previous slide"
+              aria-label="Diapositive précédente"
             >
               <ChevronLeft className="h-4 w-4" strokeWidth={2} />
             </button>
             <button
               type="button"
               className="splide__arrow splide__arrow--next"
-              aria-label="Next slide"
+              aria-label="Diapositive suivante"
             >
               <ChevronRight className="h-4 w-4" strokeWidth={2} />
             </button>
@@ -187,7 +187,7 @@ const SlideShow = ({ images }: { images: string[] }) => {
                 {isOpen && (
                   <Image
                     src={images[selectedIndex]}
-                    alt="Project screenshot"
+                    alt="Capture d’écran du projet"
                     width={1920}
                     height={1200}
                     className="h-auto max-h-[88vh] w-auto max-w-full rounded-xl ring-1 ring-white/10 shadow-2xl"
@@ -200,7 +200,7 @@ const SlideShow = ({ images }: { images: string[] }) => {
               <>
                 <button
                   type="button"
-                  aria-label="Previous screenshot"
+                  aria-label="Capture précédente"
                   onClick={(e) => {
                     e.stopPropagation();
                     step(-1);
@@ -211,7 +211,7 @@ const SlideShow = ({ images }: { images: string[] }) => {
                 </button>
                 <button
                   type="button"
-                  aria-label="Next screenshot"
+                  aria-label="Capture suivante"
                   onClick={(e) => {
                     e.stopPropagation();
                     step(1);

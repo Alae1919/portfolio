@@ -7,7 +7,9 @@ import Link from "next/link";
 
 const ContactSection = () => (
   <SectionWrapper id="contact" className="min-h-[75vh] max-w-7xl mx-auto flex flex-col justify-center">
-    <SectionHeader id="contact" className="relative mb-12" title={<>ÉCHANGEONS<br />ENSEMBLE</>} />
+    {/* top-0: SectionHeader is sticky with top-[70px]; once made relative here, that
+        offset would push the title 70px down onto the card below. */}
+    <SectionHeader id="contact" className="relative top-0 mb-12" title={<>ÉCHANGEONS<br />ENSEMBLE</>} />
     <div className="mx-4 grid gap-5 rounded-2xl border border-border bg-card/70 p-7 backdrop-blur md:grid-cols-2 md:p-10">
       <div className="space-y-4">
         <p className="text-2xl font-semibold">Un projet, une opportunité ?</p>
