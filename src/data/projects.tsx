@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 const BASE_PATH = "/assets/projects-screenshots/alae";
 const CHESS = `${BASE_PATH}/rexchess`;
 const RAI = `${BASE_PATH}/recruitai`;
+const AD = `${BASE_PATH}/autodoc`;
 
 // Real captures. REXCHESS: the app screens come from chessmind.eu (tools/demo-video/portfolio.mjs
 // in the chess repo), the landing acts from a build of its main branch. RecruitAI: the demo
@@ -29,6 +30,14 @@ const CHESS_LANDING = [
   "06-landing-finale.webp",
 ];
 const CHESS_SHOTS = [...CHESS_APP, ...CHESS_LANDING];
+// AUTO-DOC: the Next.js frontend from its main branch (design « Papier & encre »), run locally
+// against a mocked API with fictitious documents: no real client data.
+const AD_SHOTS = [
+  "01-tableau-de-bord-clair.webp",
+  "02-tableau-de-bord-sombre.webp",
+  "03-import.webp",
+  "04-documents.webp",
+];
 const RAI_SHOTS = [
   "01-offres.webp",
   "02-questions.webp",
@@ -53,6 +62,11 @@ const ALT: Record<string, string> = {
   "11-prod-en-ligne-chat.webp": "Partie en ligne entre deux joueurs, avec le chat ouvert",
   "12-prod-victoire.webp": "Fin de partie en ligne : « Victoire, échec et mat, +16 Elo »",
   "13-prod-profil.webp": "Profil joueur : parties jouées, taux de victoire, Elo actuel et historique récent",
+  "01-tableau-de-bord-clair.webp": "AUTO-DOC, tableau de bord en mode clair : le pipeline de l’OCR à l’export, avec l’étape de validation en goulot",
+  "02-tableau-de-bord-sombre.webp": "Le même tableau de bord en mode sombre",
+  "03-import.webp": "Import de documents : glisser-déposer, formats acceptés (PDF, Office, images) et paramètres de l’import",
+  "04-documents.webp": "Gestionnaire de documents : filtres, statut de traitement, lignes extraites à valider ou à corriger",
+  "supply-agent-ebay-fr.webp": "Supply Agent dans le terminal : requête structurée, une offre retenue et quatre annonces écartées avec leur raison",
   "01-offres.webp": "RecruitAI, espace recruteur : tableau des offres avec candidatures, présélectionnés et scores moyens",
   "02-questions.webp": "Questions d’entretien générées pour une offre, versionnées et verrouillables",
   "03-profil-ia.webp": "Fiche candidat avec score de correspondance et évaluation de l’IA",
@@ -122,6 +136,9 @@ const T = {
   embeddings: tech("Embeddings / NLP", "NLP"),
   llm: tech("LLM", "AI"),
   pythoncli: tech("Python CLI", "CLI"),
+  fastapi: tech("FastAPI", "FA"),
+  ollama: tech("Ollama", "OL"),
+  ebay: tech("API eBay", "API"),
 };
 
 export type Project = {
@@ -231,35 +248,76 @@ const projects: Project[] = [
     },
   },
   {
-    id: "supply-agent",
-    category: "AI engineering · Projet en cours",
-    title: "Supply Agent — recherche et intelligence des prix",
-    src: `${BASE_PATH}/supply-agent.png`,
-    screenshots: ["supply-agent.png"],
+    id: "autodoc",
+    category: "Document AI · IA locale",
+    title: "AUTO-DOC — extraction de documents par IA, en local",
+    src: `${AD}/01-tableau-de-bord-clair.webp`,
+    screenshots: AD_SHOTS,
     skills: {
-      frontend: [T.pythoncli],
-      backend: [T.python, T.llm, T.embeddings, T.redis],
+      frontend: [T.next, T.react],
+      backend: [T.python, T.fastapi, T.celery, T.postgres, T.redis, T.docker, T.ocr, T.ollama, T.llm],
     },
     live: "",
     get content() {
       return (
         <div>
           <TypographyP className="text-center font-mono text-xl">
-            Conception d’un assistant multi-agent pour rechercher, rapprocher et évaluer des annonces issues de plusieurs marketplaces.
+            Remplacer la saisie manuelle des factures, bons de commande et contrats : OCR, classification, extraction structurée puis validation humaine.
           </TypographyP>
-          <TypographyH3 className="my-4 mt-8">Pipeline multi-agent envisagé</TypographyH3>
+          <SlideShow images={AD_SHOTS.slice(0, 2).map((f) => `${AD}/${f}`)} alts={alts(AD_SHOTS.slice(0, 2))} />
+          <TypographyH3 className="my-4 mt-8">IA cloud ou 100 % locale</TypographyH3>
           <p className="mb-3 font-mono">
-            Décomposer une demande utilisateur en intention, produit cible et caractéristiques techniques ; orchestrer ensuite la recherche multi-sources, la normalisation des annonces, le rapprochement des produits et l’évaluation des prix.
+            Couche IA interchangeable choisie par configuration : Mistral dans le cloud, ou un serveur local compatible OpenAI (Ollama, LM Studio, vLLM). En local, un seul modèle de vision, Qwen3-VL 8B, fait l’OCR et l’extraction : les documents ne quittent jamais la machine. Sur une machine modeste, Tesseract et un petit modèle texte prennent le relais.
           </p>
+          <TypographyH3 className="my-4 mt-8">Lots multi-documents</TypographyH3>
           <p className="mb-3 font-mono">
-            Architecture prévue autour d’agents spécialisés : compréhension de la demande, identification du produit, recherche, matching, évaluation et statistiques. Le matching doit tenir compte des variantes, de l’état, des spécifications et de la qualité des informations disponibles.
+            Un PDF scanné peut contenir plusieurs documents de fournisseurs différents. L’IA propose des plages de pages, le code les répare (bornes, chevauchements, pages oubliées) et refuse de découper si elles sont incohérentes. Chaque partie repasse ensuite par tout le pipeline : elle est reclassée et associée à son propre modèle d’extraction.
           </p>
-          <TypographyH3 className="my-4 mt-8">Prototype & fiabilité des sources</TypographyH3>
+          <SlideShow images={AD_SHOTS.slice(2).map((f) => `${AD}/${f}`)} alts={alts(AD_SHOTS.slice(2))} />
+          <TypographyH3 className="my-4 mt-8">Architecture</TypographyH3>
           <p className="mb-3 font-mono">
-            Prototype Python avec interface CLI et expérimentation d’un connecteur Leboncoin non officiel. Travail sur la normalisation des résultats, les délais entre requêtes et les contraintes anti-bot rencontrées lors de l’accès aux marketplaces.
+            Backend FastAPI avec traitements asynchrones Celery, PostgreSQL et Redis ; frontend Next.js 15 avec un design clair et sombre ; le tout sous Docker Compose. PDF, documents Office et images sont acceptés, et les données validées s’exportent vers Excel, CSV, JSON ou XML.
           </p>
+          <p className="mt-6 text-center font-mono text-sm text-muted-foreground">
+            Captures réalisées avec des documents fictifs.
+          </p>
+        </div>
+      );
+    },
+  },
+  {
+    id: "supply-agent",
+    category: "AI engineering · Projet en cours",
+    title: "Supply Agent — recherche et intelligence des prix",
+    src: `${BASE_PATH}/supply-agent-ebay-fr.webp`,
+    screenshots: ["supply-agent-ebay-fr.webp"],
+    skills: {
+      frontend: [T.pythoncli],
+      backend: [T.python, T.ebay, T.llm],
+    },
+    // Repo is private for now: add github: "https://github.com/Alae1919/supply-agent" once it is public.
+    live: "",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="text-center font-mono text-xl">
+            Un agent qui comprend une demande d’achat, cherche les annonces, écarte celles qui ne correspondent pas et classe les autres en expliquant pourquoi.
+          </TypographyP>
+          <SlideShow images={[`${BASE_PATH}/supply-agent-ebay-fr.webp`]} alts={alts(["supply-agent-ebay-fr.webp"])} />
+          <p className="mb-3 text-center font-mono text-sm text-muted-foreground">
+            Une vraie réponse de l’API eBay France (4 décembre 2026), passée dans tout le pipeline.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Comprendre, puis rapprocher</TypographyH3>
           <p className="mb-3 font-mono">
-            Objectif : détecter les prix atypiques ou suspects, expliquer les correspondances et produire un classement exploitable plutôt qu’une simple liste de résultats.
+            « RTX 4070 Super d’occasion à moins de 700 € » devient un produit précis, un budget et un état, avec les modèles à ne pas confondre (4070, 4070 Ti, 4070 Ti Super). Chaque annonce reçoit un verdict justifié : exacte, possible ou écartée. Sur les vraies annonces eBay, l’agent écarte les autres variantes et les PC complets, y compris quand seul le classement eBay le dit.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Prix, risques et classement</TypographyH3>
+          <p className="mb-3 font-mono">
+            Prix de référence à partir des annonces comparables (aucun sous trois comparables), signaux de risque à vérifier plutôt qu’accusations de fraude, et classement aux poids réglables. eBay passe par son API officielle ; Leboncoin, seulement par des pages enregistrées par l’utilisateur.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Ce que les vraies données ont appris</TypographyH3>
+          <p className="mb-3 font-mono">
+            Les premiers appels réels ont révélé trois écarts avec la documentation : des filtres de prix eBay qui renvoyaient zéro résultat sans avertissement, des vendeurs « 0 % d’avis positifs » qui n’avaient en fait aucun avis, et des PC complets décrits en anglais. Chacun est corrigé et rejoué en test à partir de la réponse réelle.
           </p>
         </div>
       );
