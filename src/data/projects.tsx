@@ -249,7 +249,7 @@ const projects: Project[] = [
   },
   {
     id: "autodoc",
-    category: "Document AI · IA locale · Projet personnel",
+    category: "Document AI · SISCO",
     title: "AUTO-DOC — extraction de documents par IA, en local",
     src: `${AD}/01-tableau-de-bord-clair.webp`,
     screenshots: AD_SHOTS,
@@ -265,9 +265,9 @@ const projects: Project[] = [
             Remplacer la saisie manuelle des factures, bons de commande et contrats : OCR, classification, extraction structurée puis validation humaine.
           </TypographyP>
           <SlideShow images={AD_SHOTS.slice(0, 2).map((f) => `${AD}/${f}`)} alts={alts(AD_SHOTS.slice(0, 2))} />
-          <TypographyH3 className="my-4 mt-8">De SISCO à un projet personnel</TypographyH3>
+          <TypographyH3 className="my-4 mt-8">Pipeline documentaire</TypographyH3>
           <p className="mb-3 font-mono">
-            Refonte personnelle de l’outil d’extraction documentaire que j’ai développé chez SISCO, qui ne peut pas être montré : même métier (OCR et extraction pour PDF, documents Office, images et pièces jointes reçues par email, schémas d’extraction configurables, règles de validation métier, revue humaine, recherche et export), reconstruit de zéro pour avoir une démo publique et aller plus loin, notamment avec l’IA locale.
+            Réalisé chez SISCO : OCR et extraction pour PDF, documents Office, images et pièces jointes reçues par email, avec des schémas d’extraction configurables, des règles de validation métier et une revue humaine des résultats, puis recherche, filtrage et export.
           </p>
           <TypographyH3 className="my-4 mt-8">IA cloud ou 100 % locale</TypographyH3>
           <p className="mb-3 font-mono">
