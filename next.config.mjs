@@ -1,6 +1,15 @@
 /** @type {import('next').NextConfig} */
+// On Vercel, default the public site URL to the production domain so the
+// metadata, sitemap and OG image links are right without extra settings.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : undefined);
+
 const nextConfig = {
   reactStrictMode: true,
+  ...(siteUrl ? { env: { NEXT_PUBLIC_SITE_URL: siteUrl } } : {}),
   cacheComponents: true,
   async headers() {
     return [
