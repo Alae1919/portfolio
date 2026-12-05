@@ -177,7 +177,7 @@ const projects: Project[] = [
           <ProjectVideo
             src={`${CHESS}/demo.mp4`}
             poster={`${CHESS}/demo-poster.jpg`}
-            caption="Démo enregistrée sur chessmind.eu (1 min 48) : inscription, partie contre l’IA avec analyse en temps réel, partie en ligne entre deux navigateurs, profil."
+            caption="Démo (1 min 46) : inscription, partie contre l’IA sur l’échiquier 3D avec analyse en temps réel et indices, partie en ligne entre deux navigateurs, profil."
           />
           <SlideShow images={CHESS_APP.map((f) => `${CHESS}/${f}`)} alts={alts(CHESS_APP)} />
           <TypographyH3 className="my-4 mt-8">Moteur de jeu & recherche</TypographyH3>
@@ -228,7 +228,7 @@ const projects: Project[] = [
           <ProjectVideo
             src={`${RAI}/demo.mp4`}
             poster={`${RAI}/demo-poster.jpg`}
-            caption="Démo complète (3 min) : du recruteur qui publie une offre à l’entretien mené par l’IA, puis noté."
+            caption="Démo complète (2 min 36) : offre rédigée par l’IA, génération des questions, profils candidats et matching de CV, entretien mené par l’IA, scores et évaluation."
           />
           <TypographyH3 className="my-4 mt-8">Matching & analyse</TypographyH3>
           <p className="mb-3 font-mono">
