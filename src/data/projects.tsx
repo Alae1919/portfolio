@@ -30,13 +30,15 @@ const CHESS_LANDING = [
   "06-landing-finale.webp",
 ];
 const CHESS_SHOTS = [...CHESS_APP, ...CHESS_LANDING];
-// AUTO-DOC: the Next.js frontend from its main branch (design « Papier & encre »), run locally
-// against a mocked API with fictitious documents: no real client data.
+// AUTO-DOC: the Next.js frontend (design « Papier & encre »), run locally with fictitious
+// documents only: no real client data. Next.js dev badge painted out.
 const AD_SHOTS = [
+  "01-documents-clair.webp",
+  "02-documents-sombre.webp",
   "01-tableau-de-bord-clair.webp",
-  "02-tableau-de-bord-sombre.webp",
-  "03-import.webp",
-  "04-documents.webp",
+  "03-revue-champ-encadre.webp",
+  "04-decoupage-manuel.webp",
+  "05-pdf-decoupe-sombre.webp",
 ];
 const RAI_SHOTS = [
   "01-offres.webp",
@@ -62,10 +64,12 @@ const ALT: Record<string, string> = {
   "11-prod-en-ligne-chat.webp": "Partie en ligne entre deux joueurs, avec le chat ouvert",
   "12-prod-victoire.webp": "Fin de partie en ligne : « Victoire, échec et mat, +16 Elo »",
   "13-prod-profil.webp": "Profil joueur : parties jouées, taux de victoire, Elo actuel et historique récent",
-  "01-tableau-de-bord-clair.webp": "AUTO-DOC, tableau de bord en mode clair : le pipeline de l’OCR à l’export, avec l’étape de validation en goulot",
-  "02-tableau-de-bord-sombre.webp": "Le même tableau de bord en mode sombre",
-  "03-import.webp": "Import de documents : glisser-déposer, formats acceptés (PDF, Office, images) et paramètres de l’import",
-  "04-documents.webp": "Gestionnaire de documents : filtres, statut de traitement, lignes extraites à valider ou à corriger",
+  "01-documents-clair.webp": "AUTO-DOC, liste des documents en mode clair : vue « À traiter », PDF découpés avec leurs parties repliées sous l’original, lignes à valider ou à corriger",
+  "02-documents-sombre.webp": "La même liste des documents en mode sombre",
+  "01-tableau-de-bord-clair.webp": "Tableau de bord : le pipeline de l’OCR à l’export, avec l’étape de validation en goulot",
+  "03-revue-champ-encadre.webp": "Revue plein écran : le champ sélectionné (nom de voie) est encadré sur le PDF, file « À valider : 6 sur 10 » et raccourcis clavier",
+  "04-decoupage-manuel.webp": "Découpage manuel d’un PDF de 5 pages : un clic entre deux pages ajoute une coupure, 3 documents seront créés",
+  "05-pdf-decoupe-sombre.webp": "Un PDF découpé en 3 documents, en mode sombre : chaque partie avec son modèle d’extraction et ses lignes extraites",
   "supply-agent-ebay-fr.webp": "Supply Agent dans le terminal : requête structurée, une offre retenue et quatre annonces écartées avec leur raison",
   "01-offres.webp": "RecruitAI, espace recruteur : tableau des offres avec candidatures, présélectionnés et score moyen de correspondance",
   "02-questions.webp": "Questions d’entretien générées par l’IA pour une offre, versionnées et verrouillables",
@@ -251,7 +255,7 @@ const projects: Project[] = [
     id: "autodoc",
     category: "Document AI · SISCO",
     title: "AUTO-DOC — extraction de documents par IA, en local",
-    src: `${AD}/01-tableau-de-bord-clair.webp`,
+    src: `${AD}/01-documents-clair.webp`,
     screenshots: AD_SHOTS,
     skills: {
       frontend: [T.next, T.react],
@@ -264,10 +268,14 @@ const projects: Project[] = [
           <TypographyP className="text-center font-mono text-xl">
             Remplacer la saisie manuelle des factures, bons de commande et contrats : OCR, classification, extraction structurée puis validation humaine.
           </TypographyP>
-          <SlideShow images={AD_SHOTS.slice(0, 2).map((f) => `${AD}/${f}`)} alts={alts(AD_SHOTS.slice(0, 2))} />
+          <SlideShow images={AD_SHOTS.slice(0, 3).map((f) => `${AD}/${f}`)} alts={alts(AD_SHOTS.slice(0, 3))} />
           <TypographyH3 className="my-4 mt-8">Pipeline documentaire</TypographyH3>
           <p className="mb-3 font-mono">
             Réalisé chez SISCO : OCR et extraction pour PDF, documents Office, images et pièces jointes reçues par email, avec des schémas d’extraction configurables, des règles de validation métier et une revue humaine des résultats, puis recherche, filtrage et export.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Revue humaine rapide</TypographyH3>
+          <p className="mb-3 font-mono">
+            La validation se fait en plein écran, document à gauche et champs à droite : sélectionner un champ encadre sa valeur sur le PDF, ce qui rend la vérification immédiate. Une file « À traiter » enchaîne les documents en attente, au clavier (Tab, Ctrl+Entrée pour valider, J / K pour passer au suivant).
           </p>
           <TypographyH3 className="my-4 mt-8">IA cloud ou 100 % locale</TypographyH3>
           <p className="mb-3 font-mono">
@@ -275,12 +283,12 @@ const projects: Project[] = [
           </p>
           <TypographyH3 className="my-4 mt-8">Lots multi-documents</TypographyH3>
           <p className="mb-3 font-mono">
-            Un PDF scanné peut contenir plusieurs documents de fournisseurs différents. L’IA propose des plages de pages, le code les répare (bornes, chevauchements, pages oubliées) et refuse de découper si elles sont incohérentes. Chaque partie repasse ensuite par tout le pipeline : elle est reclassée et associée à son propre modèle d’extraction.
+            Un PDF scanné peut contenir plusieurs documents de fournisseurs différents. L’IA propose des plages de pages, le code les répare (bornes, chevauchements, pages oubliées) et refuse de découper si elles sont incohérentes. Chaque partie repasse ensuite par tout le pipeline : elle est reclassée et associée à son propre modèle d’extraction. Si l’IA se trompe, on corrige le découpage à la main en cliquant entre deux pages ; dans la liste, les parties restent repliées sous leur original.
           </p>
-          <SlideShow images={AD_SHOTS.slice(2).map((f) => `${AD}/${f}`)} alts={alts(AD_SHOTS.slice(2))} />
+          <SlideShow images={AD_SHOTS.slice(3).map((f) => `${AD}/${f}`)} alts={alts(AD_SHOTS.slice(3))} />
           <TypographyH3 className="my-4 mt-8">Architecture</TypographyH3>
           <p className="mb-3 font-mono">
-            Backend FastAPI avec traitements asynchrones Celery, PostgreSQL et Redis ; frontend Next.js 15 avec un design clair et sombre ; le tout sous Docker Compose. PDF, documents Office et images sont acceptés, et les données validées s’exportent vers Excel, CSV, JSON ou XML.
+            Backend FastAPI avec traitements asynchrones Celery, PostgreSQL et Redis ; frontend Next.js 15 au design « papier et encre », clair ou sombre ; le tout sous Docker Compose. PDF, documents Office et images sont acceptés, et les données validées s’exportent vers Excel, CSV, JSON ou XML.
           </p>
           <p className="mt-6 text-center font-mono text-sm text-muted-foreground">
             Captures réalisées avec des documents fictifs.
