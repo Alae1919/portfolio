@@ -67,12 +67,12 @@ const ALT: Record<string, string> = {
   "03-import.webp": "Import de documents : glisser-déposer, formats acceptés (PDF, Office, images) et paramètres de l’import",
   "04-documents.webp": "Gestionnaire de documents : filtres, statut de traitement, lignes extraites à valider ou à corriger",
   "supply-agent-ebay-fr.webp": "Supply Agent dans le terminal : requête structurée, une offre retenue et quatre annonces écartées avec leur raison",
-  "01-offres.webp": "RecruitAI, espace recruteur : tableau des offres avec candidatures, présélectionnés et scores moyens",
-  "02-questions.webp": "Questions d’entretien générées pour une offre, versionnées et verrouillables",
-  "03-profil-ia.webp": "Fiche candidat avec score de correspondance et évaluation de l’IA",
+  "01-offres.webp": "RecruitAI, espace recruteur : tableau des offres avec candidatures, présélectionnés et score moyen de correspondance",
+  "02-questions.webp": "Questions d’entretien générées par l’IA pour une offre, versionnées et verrouillables",
+  "03-profil-ia.webp": "Liste des candidats d’une offre et fiche candidat : score de correspondance et évaluation de l’IA",
   "04-entretien-ia.webp": "Entretien vidéo mené par Nora, l’avatar IA photoréaliste, avec la transcription en direct",
-  "05-entretiens-notes.webp": "Liste des entretiens côté recruteur, déjà notés par l’IA",
-  "06-evaluation.webp": "Évaluation détaillée d’un entretien : note globale, note par réponse et décision modifiable",
+  "05-entretiens-notes.webp": "Liste des entretiens côté recruteur, notés par l’IA",
+  "06-evaluation.webp": "Évaluation d’un entretien : note globale, note par réponse et décision modifiable",
 };
 const alts = (files: string[]) => files.map((f) => ALT[f] ?? "Capture d’écran du projet");
 
@@ -218,7 +218,7 @@ const projects: Project[] = [
       frontend: [T.react],
       backend: [T.python, T.django, T.postgres, T.celery, T.redis, T.aws, T.llm],
     },
-    live: "",
+    live: "https://recruitai.be/",
     get content() {
       return (
         <div>
