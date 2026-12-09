@@ -228,7 +228,7 @@ const projects: Project[] = [
           <ProjectVideo
             src={`${RAI}/demo.mp4`}
             poster={`${RAI}/demo-poster.jpg`}
-            caption="Démo (57 s) : entretien d’entraînement avec Nora, l’avatar IA photoréaliste (Simli) : questions posées à voix haute, sous-titres en direct pendant la réponse, puis bilan."
+            caption="Démo complète (2 min 46) : offre rédigée par l’IA, génération des questions, candidats et matching de CV, entretien mené par Nora, l’avatar IA photoréaliste (Simli), puis réponses et évaluation."
           />
           <TypographyH3 className="my-4 mt-8">Matching & analyse</TypographyH3>
           <p className="mb-3 font-mono">
