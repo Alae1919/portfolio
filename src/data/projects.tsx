@@ -70,7 +70,7 @@ const ALT: Record<string, string> = {
   "01-offres.webp": "RecruitAI, espace recruteur : tableau des offres avec candidatures, présélectionnés et scores moyens",
   "02-questions.webp": "Questions d’entretien générées pour une offre, versionnées et verrouillables",
   "03-profil-ia.webp": "Fiche candidat avec score de correspondance et évaluation de l’IA",
-  "04-entretien-ia.webp": "Entretien vidéo mené par l’avatar IA, avec la transcription en direct",
+  "04-entretien-ia.webp": "Entretien vidéo mené par Nora, l’avatar IA photoréaliste, avec la transcription en direct",
   "05-entretiens-notes.webp": "Liste des entretiens côté recruteur, déjà notés par l’IA",
   "06-evaluation.webp": "Évaluation détaillée d’un entretien : note globale, note par réponse et décision modifiable",
 };
@@ -228,7 +228,7 @@ const projects: Project[] = [
           <ProjectVideo
             src={`${RAI}/demo.mp4`}
             poster={`${RAI}/demo-poster.jpg`}
-            caption="Démo complète (2 min 36) : offre rédigée par l’IA, génération des questions, profils candidats et matching de CV, entretien mené par l’IA, scores et évaluation."
+            caption="Démo (57 s) : entretien d’entraînement avec Nora, l’avatar IA photoréaliste (Simli) : questions posées à voix haute, sous-titres en direct pendant la réponse, puis bilan."
           />
           <TypographyH3 className="my-4 mt-8">Matching & analyse</TypographyH3>
           <p className="mb-3 font-mono">
