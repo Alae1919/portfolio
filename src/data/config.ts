@@ -24,7 +24,7 @@ const config = {
   portfoliosHere: "",
   social: {
     twitter: "",
-    linkedin: "https://www.linkedin.com/in/alae-el-haouat/",
+    linkedin: "https://www.linkedin.com/in/alae-el-haouat-9247551a1/",
     instagram: "",
     facebook: "",
     github: "https://github.com/Alae1919",
