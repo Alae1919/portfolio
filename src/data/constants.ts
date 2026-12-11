@@ -81,25 +81,39 @@ export const EXPERIENCE: Experience[] = [
   {
     id: 1,
     periods: [{ start: "2025", end: "2025" }],
-    title: "Stagiaire ingénieur — Développement logiciel & IA",
-    company: "SISCO",
+    title: "Ingénieur Développement Web & IA (stage de fin d'études)",
+    company: "SISCO — Trappes",
     description: [
-      "Développement d'une plateforme SaaS permettant d'exposer des agents IA et des workflows aux entreprises.",
-      "Contribution au développement full-stack avec Django, Next.js, PostgreSQL et Docker.",
-      "Développement d'une application de traitement documentaire combinant OCR, extraction structurée et tâches asynchrones avec Celery."
+      "Conception et développement de deux applications IA pour des clients métiers.",
+      "Document AI : application d'extraction documentaire qui remplace la saisie manuelle de factures, bons de commande et contrats. OCR multi-formats (PDF natifs ou scannés, Office, images, pièces jointes e-mail), classification, puis extraction structurée par LLM selon des schémas configurables par entreprise.",
+      "Lots multi-documents découpés automatiquement ; fiabilité assurée par des règles de validation métier, une revue humaine des champs incertains et un circuit breaker sur les appels LLM. FastAPI, workers Celery, PostgreSQL, Redis, Next.js, Docker Compose.",
+      "Plateforme SaaS d'agents IA : application multi-tenant qui met des agents et workflows Dify à disposition de clients métiers, avec espaces isolés, accès à trois niveaux (SuperAdmin, Admin, Utilisateur), chat avec historique, images et voix. Django, Next.js, PostgreSQL, Docker, mise en production sur Elestio."
     ],
-    skills: [SkillNames.PYTHON, SkillNames.JAVASCRIPT, SkillNames.TYPESCRIPT, SkillNames.NEXTJS, SkillNames.DJANGO, SkillNames.POSTGRES, SkillNames.DOCKER, SkillNames.CELERY]
+    skills: [SkillNames.PYTHON, SkillNames.FASTAPI, SkillNames.DJANGO, SkillNames.NEXTJS, SkillNames.TYPESCRIPT, SkillNames.CELERY, SkillNames.REDIS, SkillNames.POSTGRES, SkillNames.DOCKER]
   },
   {
     id: 2,
-    periods: [{ start: "2025", end: "2025" }],
+    periods: [{ start: "2022", end: "2025" }],
     title: "Diplôme d'ingénieur en informatique",
     company: "ISTY — Université Paris-Saclay",
     description: [
       "Formation d'ingénieur en informatique, diplômé en 2025.",
-      "Projet de fin d'études : analyse comparative de systèmes de recommandation traditionnels et deep learning pour les plateformes e-learning, à partir de données d'interactions et de notes utilisateurs."
+      "Projet de fin d'études réalisé à l'école : RecruitAI, plateforme de recrutement assistée par IA (matching CV / offre, questions d'entretien générées, entretien vidéo mené par un avatar IA, évaluation des réponses).",
+      "Projet entièrement refait en 2026 : backend Django, pipelines Celery / Redis, frontend React, déploiement AWS avec images Docker construites dans GitHub Actions. En ligne sur recruitai.be avec une démo en un clic."
     ],
-    skills: [SkillNames.JAVA, SkillNames.PYTHON, SkillNames.PYTORCH, SkillNames.TENSORFLOW, SkillNames.POSTGRES]
+    skills: [SkillNames.PYTHON, SkillNames.DJANGO, SkillNames.REACT, SkillNames.CELERY, SkillNames.REDIS, SkillNames.AWS, SkillNames.DOCKER]
+  },
+  {
+    id: 3,
+    periods: [{ start: "2024", end: "2024" }],
+    title: "Stagiaire Data / Machine Learning — système de recommandation",
+    company: "Université Sidi Mohamed Ben Abdellah (USMBA) — Fès",
+    description: [
+      "Système de recommandation de cours pour une plateforme e-learning, selon les préférences et les interactions de chaque apprenant (juin – août 2024).",
+      "Préparation et analyse des données utilisateurs, cours et évaluations.",
+      "Implémentation et comparaison de cinq approches : filtrage collaboratif, basé sur le contenu, KNN, hybride et deep learning ; évaluation par précision@k et rappel@k pour choisir le modèle le plus pertinent."
+    ],
+    skills: [SkillNames.PYTHON, SkillNames.PYTORCH]
   }
 ];
 
