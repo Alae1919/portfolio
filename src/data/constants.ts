@@ -93,18 +93,6 @@ export const EXPERIENCE: Experience[] = [
   },
   {
     id: 2,
-    periods: [{ start: "2022", end: "2025" }],
-    title: "Diplôme d'ingénieur en informatique",
-    company: "ISTY — Université Paris-Saclay",
-    description: [
-      "Formation d'ingénieur en informatique, diplômé en 2025.",
-      "Projet de fin d'études réalisé à l'école : RecruitAI, plateforme de recrutement assistée par IA (matching CV / offre, questions d'entretien générées, entretien vidéo mené par un avatar IA, évaluation des réponses).",
-      "Projet entièrement refait en 2026 : backend Django, pipelines Celery / Redis, frontend React, déploiement AWS avec images Docker construites dans GitHub Actions. En ligne sur recruitai.be avec une démo en un clic."
-    ],
-    skills: [SkillNames.PYTHON, SkillNames.DJANGO, SkillNames.REACT, SkillNames.CELERY, SkillNames.REDIS, SkillNames.AWS, SkillNames.DOCKER]
-  },
-  {
-    id: 3,
     periods: [{ start: "2024", end: "2024" }],
     title: "Stagiaire Data / Machine Learning — système de recommandation",
     company: "Université Sidi Mohamed Ben Abdellah (USMBA) — Fès",
@@ -114,6 +102,18 @@ export const EXPERIENCE: Experience[] = [
       "Implémentation et comparaison de cinq approches : filtrage collaboratif, basé sur le contenu, KNN, hybride et deep learning ; évaluation par précision@k et rappel@k pour choisir le modèle le plus pertinent."
     ],
     skills: [SkillNames.PYTHON, SkillNames.PYTORCH]
+  },
+  {
+    id: 3,
+    periods: [{ start: "2022", end: "2025" }],
+    title: "Diplôme d'ingénieur en informatique",
+    company: "ISTY — Université Paris-Saclay",
+    description: [
+      "Formation d'ingénieur en informatique, diplômé en 2025.",
+      "Projet de fin d'études réalisé à l'école : RecruitAI, plateforme de recrutement assistée par IA (matching CV / offre, questions d'entretien générées, entretien vidéo mené par un avatar IA, évaluation des réponses).",
+      "Projet entièrement refait en 2026 : backend Django, pipelines Celery / Redis, frontend React, déploiement AWS avec images Docker construites dans GitHub Actions. En ligne sur recruitai.be avec une démo en un clic."
+    ],
+    skills: [SkillNames.PYTHON, SkillNames.DJANGO, SkillNames.REACT, SkillNames.CELERY, SkillNames.REDIS, SkillNames.AWS, SkillNames.DOCKER]
   }
 ];
 
