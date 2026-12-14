@@ -42,12 +42,14 @@ export const metadata: Metadata = {
     title: config.title,
     description: config.description.short,
     url: config.site,
+    siteName: config.author,
+    locale: "fr_FR",
     images: [
       {
         url: config.ogImg,
-        width: 800,
-        height: 600,
-        alt: "Portfolio preview",
+        width: 1200,
+        height: 630,
+        alt: "Alae El Haouat, ingénieur logiciel Full-Stack & IA",
       },
     ],
     type: "website",
@@ -56,7 +58,12 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: config.title,
     description: config.description.short,
-    images: [config.ogImg],
+    images: [
+      {
+        url: config.ogImg,
+        alt: "Alae El Haouat, ingénieur logiciel Full-Stack & IA",
+      },
+    ],
   },
   robots: {
     index: true,
