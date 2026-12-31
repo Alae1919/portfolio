@@ -4,12 +4,13 @@ const MAX_BODY = 2000;
 
 /**
  * A page of one of my apps says it was opened (navigator.sendBeacon, once per browser tab),
- * and I get a push. Off until NTFY_TOPIC is set. The beacon never reads the answer: always 204.
+ * and my Telegram bot writes to me. Off until TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set. The beacon never reads the answer: always 204.
  */
 export async function POST(request: Request) {
   const done = new Response(null, { status: 204 });
-  const topic = process.env.NTFY_TOPIC;
-  if (!topic) return done;
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chatId) return done;
 
   const origin = request.headers.get("origin") ?? "";
   // The portfolio reports to itself, under whatever domain serves it
@@ -31,25 +32,21 @@ export async function POST(request: Request) {
   }
 
   try {
-    const response = await fetch(process.env.NTFY_URL || "https://ntfy.sh", {
+    const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        ...(process.env.NTFY_TOKEN
-          ? { Authorization: `Bearer ${process.env.NTFY_TOKEN}` }
-          : {}),
-      },
+      headers: { "Content-Type": "application/json" },
+      // plain text (no parse_mode): what a visitor sends cannot add formatting
       body: JSON.stringify({
-        topic,
-        title: `Visite sur ${app}`,
-        message: visitMessage(visit, request.headers),
-        tags: ["eyes"],
+        chat_id: chatId,
+        text: `👀 Visite sur ${app}\n${visitMessage(visit, request.headers)}`,
+        link_preview_options: { is_disabled: true },
       }),
       signal: AbortSignal.timeout(5000),
     });
     if (!response.ok) console.error(`Visit notification refused: ${response.status}`);
   } catch (error) {
-    console.error("Visit notification failed", error);
+    // the name only: the request's address holds the bot token
+    console.error("Visit notification failed:", error instanceof Error ? error.name : "unknown");
   }
   return done;
 }

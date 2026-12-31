@@ -1,4 +1,4 @@
-// Visit notifications: the pages of my apps POST here, and I get a push on my phone (ntfy).
+// Visit notifications: the pages of my apps POST here, and my Telegram bot writes to me.
 // See src/app/api/visit/route.ts. Nothing is stored, and no IP address is sent.
 
 /** Origins allowed to report a visit, and the name shown in the notification. */

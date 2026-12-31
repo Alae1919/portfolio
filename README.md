@@ -40,10 +40,10 @@ L'envoi de formulaire via Resend et le beacon analytique vers le domaine du cré
 
 ## Notifications de visite
 
-`/api/visit` envoie une notification sur le téléphone (application [ntfy](https://ntfy.sh)) quand quelqu'un ouvre le portfolio, RecruitAI ou REXCHESS : page, ville et pays, site d'origine, navigateur. Une notification par onglet ; les robots connus sont ignorés, aucune adresse IP n'est envoyée ni stockée.
+`/api/visit` envoie un message Telegram, gratuitement, quand quelqu'un ouvre le portfolio, RecruitAI ou REXCHESS : page, ville et pays, site d'origine, navigateur. Une notification par onglet ; les robots connus sont ignorés, aucune adresse IP n'est envoyée ni stockée.
 
-1. Installer l'application ntfy et s'abonner à un sujet au nom long et aléatoire (ce nom sert de mot de passe).
-2. Sur Vercel, définir `NTFY_TOPIC` avec ce nom, puis redéployer.
+1. Dans Telegram, écrire `/newbot` à [@BotFather](https://t.me/BotFather) et garder le jeton du bot secret. Ouvrir ensuite le nouveau bot et lui envoyer un message.
+2. Ouvrir `https://api.telegram.org/bot<JETON>/getUpdates` et noter le nombre `"chat":{"id":…}`. Sur Vercel, définir `TELEGRAM_BOT_TOKEN` et `TELEGRAM_CHAT_ID`, puis redéployer.
 3. Ouvrir chaque site une fois avec `?me=1` dans ses propres navigateurs pour ne pas être notifié de ses visites (`?me=0` pour annuler).
 
 Les sites autorisés sont dans `src/lib/visits.ts`.
