@@ -38,6 +38,16 @@ Le template d'origine propose des fonctions temps réel (présence, curseurs par
 
 L'envoi de formulaire via Resend et le beacon analytique vers le domaine du créateur ont été retirés. La section contact utilise un lien e-mail direct. Une solution d'analytics peut être ajoutée ultérieurement en configurant explicitement Umami.
 
+## Notifications de visite
+
+`/api/visit` envoie une notification sur le téléphone (application [ntfy](https://ntfy.sh)) quand quelqu'un ouvre le portfolio, RecruitAI ou REXCHESS : page, ville et pays, site d'origine, navigateur. Une notification par onglet ; les robots connus sont ignorés, aucune adresse IP n'est envoyée ni stockée.
+
+1. Installer l'application ntfy et s'abonner à un sujet au nom long et aléatoire (ce nom sert de mot de passe).
+2. Sur Vercel, définir `NTFY_TOPIC` avec ce nom, puis redéployer.
+3. Ouvrir chaque site une fois avec `?me=1` dans ses propres navigateurs pour ne pas être notifié de ses visites (`?me=0` pour annuler).
+
+Les sites autorisés sont dans `src/lib/visits.ts`.
+
 ## Projets présentés
 
 - ChessMind — moteur d'échecs Java, évaluateur NNUE et plateforme web 3D déployée.

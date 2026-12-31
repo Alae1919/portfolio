@@ -9,6 +9,7 @@ import GitHubStars from "@/components/header/github-stars";
 import { Providers } from "@/components/providers";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { UMAMI_SRC } from "@/lib/umami";
+import VisitBeacon from "@/components/visit-beacon";
 
 /* Fonts are self-hosted (latin subset, variable weight, SIL OFL — see ./fonts),
  * so builds don't depend on reaching Google Fonts. */
@@ -121,6 +122,7 @@ export default function RootLayout({
             {children}
           </SiteFrame>
         </Providers>
+        <VisitBeacon />
         {process.env.NEXT_PUBLIC_GA_ID && (
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
         )}
